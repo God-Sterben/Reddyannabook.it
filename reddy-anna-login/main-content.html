@@ -1,0 +1,974 @@
+<!-- ============ MAIN CONTENT DROP-IN BLOCK (HTML + CSS + JS in one file) ============ -->
+<!-- Place directly between your custom HEADER and FOOTER blocks -->
+<div id="top" style="position:absolute;top:0;inset-inline:0;height:1px;pointer-events:none;" aria-hidden="true"></div>
+<div id="top-sentinel" style="position:absolute;top:0;inset-inline:0;height:24px;pointer-events:none;" aria-hidden="true"></div>
+
+<style>
+/* Scoped Main Content Styles — Uses tokens from your Header/Footer :root */
+main#main-content {
+  position: relative;
+}
+
+.markets-strip-wrap {
+  background: rgba(16, 4, 8, 0.9);
+  border-bottom: 1px solid rgba(255, 212, 71, 0.14);
+  padding-block: 0.68rem;
+}
+
+.markets-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.markets-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.38);
+  color: var(--emerald-soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wa-green);
+  box-shadow: 0 0 8px var(--wa-green);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot { animation: livePulse 2s ease-in-out infinite; }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.25); }
+  }
+}
+
+.markets-scroller {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  padding-block: 2px;
+  padding-inline-end: 1.5rem;
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+}
+
+.markets-scroller::-webkit-scrollbar { display: none; }
+
+.market-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 212, 71, 0.2);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.market-chip:hover {
+  border-color: var(--gold-border-strong);
+  color: var(--gold-bright);
+  background: rgba(255, 212, 71, 0.09);
+}
+
+.market-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(255, 212, 71, 0.22), rgba(184, 124, 0, 0.2));
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 0 18px rgba(255, 212, 71, 0.16);
+}
+
+.section-block { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+.section-defer { content-visibility: auto; contain-intrinsic-block-size: auto 38rem; }
+
+.section-head {
+  max-width: 760px;
+  margin-inline: auto;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 212, 71, 0.09);
+  border: 1px solid rgba(255, 212, 71, 0.28);
+  color: var(--gold-bright);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.1vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  color: var(--text-primary);
+}
+
+.section-title .accent-gold { color: var(--gold-bright); }
+.section-lead { margin: 0; color: var(--text-secondary); font-size: clamp(0.95rem, 1.3vw, 1.05rem); }
+
+.hero-section { padding-block: clamp(1.15rem, 2.2vw, 2rem) clamp(2rem, 4vw, 3.25rem); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: stretch;
+}
+
+.hero-showcase,
+.login-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.hero-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background:
+    radial-gradient(circle at 22% 16%, rgba(255, 212, 71, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 85% 90%, rgba(117, 10, 17, 0.55) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(46, 8, 15, 0.94) 0%, rgba(16, 4, 8, 0.96) 100%);
+}
+
+.hero-showcase::before,
+.login-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.selected-lobby-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 2, 4, 0.65);
+  border: 1px solid rgba(255, 212, 71, 0.25);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.selected-lobby-pill strong { color: var(--gold-bright); }
+
+.hero-identity { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 0.9rem; }
+
+.vip-crest {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe680 0%, #f5b700 58%, #996500 100%);
+  color: #140508;
+  box-shadow: 0 0 0 5px rgba(255, 212, 71, 0.14), 0 12px 32px rgba(245, 183, 0, 0.35);
+}
+
+.vip-crest::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 212, 71, 0.48);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vip-crest::after { animation: crestOrbit 26s linear infinite; }
+  @keyframes crestOrbit { to { transform: rotate(360deg); } }
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  color: var(--gold-bright);
+  background: linear-gradient(135deg, #fff7d4 0%, #ffd447 48%, #e69d00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle { margin: 0.3rem 0 0; font-size: 0.94rem; font-weight: 600; color: var(--text-primary); }
+.hero-tagline { margin: 0 0 1.05rem; font-size: 0.97rem; color: var(--text-secondary); max-width: 48ch; }
+
+.hero-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+}
+
+.feature-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: rgba(7, 2, 4, 0.56);
+  border: 1px solid rgba(255, 212, 71, 0.15);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.feature-tile:hover { border-color: var(--gold-border-strong); transform: translateY(-2px); }
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 212, 71, 0.14);
+  border: 1px solid rgba(255, 212, 71, 0.3);
+  color: var(--gold-bright);
+}
+
+.feature-tile strong { display: block; font-size: 0.88rem; line-height: 1.3; color: var(--text-primary); }
+.feature-tile span { display: block; margin-top: 0.18rem; font-size: 0.77rem; line-height: 1.4; color: var(--text-muted); }
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 212, 71, 0.16);
+}
+
+.metric-item strong { display: block; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--gold-bright); }
+.metric-item span { display: block; font-size: 0.76rem; color: var(--text-muted); }
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.25rem, 2.5vw, 1.95rem);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 212, 71, 0.08) 0%, transparent 45%),
+    linear-gradient(170deg, rgba(24, 7, 11, 0.96) 0%, rgba(10, 3, 5, 0.98) 100%);
+  border-color: var(--gold-border-strong);
+}
+
+.login-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+.login-card-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.4rem, 2.3vw, 1.78rem); font-weight: 700; color: var(--text-primary); }
+.login-card-sub { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--text-secondary); }
+
+.ssl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: var(--emerald-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.login-form { display: flex; flex-direction: column; gap: 0.82rem; }
+.field-group { display: flex; flex-direction: column; gap: 0.32rem; }
+.field-label { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold-bright); }
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-icon { position: absolute; left: 0.95rem; color: var(--gold-mid); pointer-events: none; }
+
+.field-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.68rem 1rem 0.68rem 2.75rem;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  color: var(--text-primary);
+  background-color: #0e0407;
+  border: 1.5px solid rgba(255, 212, 71, 0.28);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field-input--password { padding-inline-end: 2.95rem; }
+.field-input::placeholder { color: var(--text-muted); opacity: 0.75; }
+.field-input:hover { border-color: rgba(255, 212, 71, 0.52); }
+.field-input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-color: var(--gold-bright); box-shadow: 0 0 0 4px rgba(255, 212, 71, 0.14); }
+.field-input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 2px var(--gold-bright), inset 0 0 0 100vmax #15050a;
+  -webkit-text-fill-color: var(--text-primary);
+  caret-color: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+.field-input[aria-invalid="true"] { border-color: var(--crimson-alert); box-shadow: 0 0 0 3px rgba(255, 41, 82, 0.18); }
+
+.field-error { min-height: 1.1em; font-size: 0.8rem; color: #ff6b86; display: none; }
+.field-error.is-visible { display: block; }
+
+.pwd-toggle-btn {
+  position: absolute;
+  right: 0.25rem;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.pwd-toggle-btn:hover { color: var(--gold-bright); background: rgba(255, 212, 71, 0.1); }
+.pwd-toggle-btn[aria-pressed="true"] .icon-eye,
+.pwd-toggle-btn[aria-pressed="false"] .icon-eye-off { display: none; }
+
+.form-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+.remember-label { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0; margin: -0.45rem 0; color: var(--text-secondary); cursor: pointer; }
+.remember-checkbox { width: 18px; height: 18px; accent-color: var(--gold-mid); cursor: pointer; }
+.forgot-link { font-weight: 600; padding: 0.45rem 0; margin: -0.45rem 0; }
+.login-submit { width: 100%; min-height: 46px; font-size: 0.96rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.form-status-banner {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 41, 82, 0.45);
+  background: rgba(255, 41, 82, 0.12);
+  color: #ffd0d9;
+}
+.form-status-banner[hidden] { display: none; }
+
+.login-divider { display: flex; align-items: center; gap: 0.85rem; margin: 0.85rem 0; color: var(--text-muted); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.login-divider::before,
+.login-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255, 212, 71, 0.18); }
+
+.alt-access-grid { display: grid; gap: 0.6rem; }
+.alt-access-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.login-signup-note { margin: 0.85rem 0 0; text-align: center; font-size: 0.88rem; color: var(--text-secondary); }
+.login-signup-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 1024px) and (max-width: 1380px) {
+  main#main-content .container { width: min(100% - 9rem, var(--container-max)); }
+}
+
+@media (pointer: coarse) { .field-input, .login-submit { min-height: 52px; } }
+
+.overview-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 1.5rem; align-items: stretch; }
+.glass-card { position: relative; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--gold-border); box-shadow: var(--shadow-card); }
+.glass-card--accent {
+  background: radial-gradient(circle at 95% 8%, rgba(255, 212, 71, 0.1) 0%, transparent 45%), linear-gradient(155deg, rgba(38, 9, 15, 0.92), rgba(16, 4, 7, 0.95));
+  border-color: var(--gold-border-strong);
+}
+
+.card-heading { margin: 0 0 1rem; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 700; line-height: 1.25; color: var(--gold-bright); }
+.card-copy { margin: 0 0 1.25rem; color: var(--text-secondary); font-size: 0.96rem; }
+.card-copy a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.overview-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.35rem; }
+
+.mini-pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.mini-pillar { display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); background: rgba(7, 2, 4, 0.58); border: 1px solid rgba(255, 212, 71, 0.16); font-size: 0.84rem; font-weight: 600; color: var(--text-primary); }
+.mini-pillar svg { color: var(--gold-bright); flex-shrink: 0; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(165deg, rgba(30, 8, 13, 0.92) 0%, rgba(14, 4, 7, 0.95) 100%);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.step-card:hover { transform: translateY(-4px); border-color: var(--gold-border-strong); box-shadow: 0 22px 46px rgba(0, 0, 0, 0.58); }
+.step-card--recovery { background: linear-gradient(165deg, rgba(20, 12, 16, 0.94) 0%, rgba(9, 4, 7, 0.96) 100%); border-color: rgba(52, 211, 153, 0.24); }
+.step-card--recovery:hover { border-color: rgba(52, 211, 153, 0.6); }
+
+.step-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+.step-badge { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); background: rgba(255, 212, 71, 0.14); border: 1px solid rgba(255, 212, 71, 0.36); color: var(--gold-bright); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.step-card--recovery .step-badge { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.38); color: var(--emerald-soft); }
+.step-num-ghost { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1; color: rgba(255, 212, 71, 0.14); user-select: none; }
+.step-card--recovery .step-num-ghost { color: rgba(52, 211, 153, 0.16); }
+.step-title { margin: 0 0 0.55rem; font-family: var(--font-display); font-size: 1.04rem; font-weight: 700; line-height: 1.32; color: var(--text-primary); }
+.step-body { margin: 0; font-size: 0.91rem; color: var(--text-secondary); }
+
+.recovery-cta-bar {
+  margin-top: 1.75rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(24, 7, 11, 0.85);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.recovery-cta-bar p { margin: 0; font-size: 0.94rem; color: var(--text-secondary); }
+.recovery-cta-bar strong { color: var(--emerald-soft); }
+.recovery-cta-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+.rewards-table-wrap { container: rewards / inline-size; overflow: auto; max-inline-size: 100%; border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--gold-border-strong); box-shadow: var(--shadow-card); }
+.rewards-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+.rewards-table thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.rewards-table thead th { padding: 1rem 1.25rem; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #090406; background: linear-gradient(135deg, #ffe270 0%, var(--gold-mid) 100%); border-bottom: 1px solid var(--gold-deep); white-space: nowrap; }
+.rewards-table tbody tr:hover { background: rgba(255, 212, 71, 0.06); }
+.rewards-table tbody th,
+.rewards-table tbody td { padding: 1.05rem 1.25rem; vertical-align: middle; border-bottom: 1px solid rgba(255, 212, 71, 0.12); font-size: 0.93rem; color: var(--text-secondary); }
+.rewards-table tbody tr:last-child th,
+.rewards-table tbody tr:last-child td { border-bottom: 0; }
+.rewards-table tbody th { font-family: var(--font-display); font-weight: 700; color: var(--gold-bright); white-space: nowrap; }
+.eligibility-tag { display: inline-flex; align-items: center; padding: 0.25rem 0.68rem; border-radius: var(--radius-pill); background: rgba(255, 212, 71, 0.1); border: 1px solid rgba(255, 212, 71, 0.26); color: var(--text-primary); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.reward-highlight { display: inline-flex; align-items: center; padding: 0.32rem 0.8rem; border-radius: var(--radius-sm); background: rgba(37, 211, 102, 0.12); border: 1px solid rgba(37, 211, 102, 0.36); color: var(--emerald-soft); font-weight: 700; font-size: 0.86rem; }
+
+@container rewards (inline-size < 700px) {
+  .rewards-table-wrap { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+  .rewards-table, .rewards-table tbody, .rewards-table tr, .rewards-table th, .rewards-table td { display: block; width: 100%; }
+  .rewards-table thead { display: none; }
+  .rewards-table tbody { display: grid; gap: 1rem; }
+  .rewards-table tbody tr { border-radius: var(--radius-md); background: var(--surface-card); border: 1px solid var(--gold-border); overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+  .rewards-table tbody th { background: linear-gradient(90deg, rgba(255, 212, 71, 0.16), rgba(73, 5, 9, 0.4)); border-bottom: 1px solid rgba(255, 212, 71, 0.24); font-size: 1.05rem; padding: 0.85rem 1.1rem; }
+  .rewards-table tbody td { padding: 0.78rem 1.1rem; border-bottom: 1px solid rgba(255, 212, 71, 0.08); }
+  .rewards-table tbody td::before { display: block; margin-bottom: 0.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-bright); }
+  .rewards-table tbody td:nth-child(2)::before { content: "Description"; }
+  .rewards-table tbody td:nth-child(3)::before { content: "Eligibility"; }
+  .rewards-table tbody td:nth-child(4)::before { content: "Reward Details"; }
+}
+
+.faq-list { max-width: 880px; margin-inline: auto; display: grid; gap: 0.85rem; }
+.faq-item { border-radius: var(--radius-md); background: var(--surface-card); border: 1px solid var(--gold-border); overflow: hidden; }
+.faq-item[open], .faq-item:hover { border-color: var(--gold-border-strong); }
+.faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.35rem; font-weight: 600; font-size: 1rem; color: var(--text-primary); cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--gold-bright); background: rgba(255, 212, 71, 0.05); }
+.faq-item[open] summary { color: var(--gold-bright); border-bottom: 1px solid rgba(255, 212, 71, 0.14); }
+.faq-chevron { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 212, 71, 0.1); color: var(--gold-bright); }
+@media (prefers-reduced-motion: no-preference) { .faq-chevron { transition: transform 0.25s ease; } }
+.faq-item[open] .faq-chevron { transform: rotate(180deg); background: var(--gold-bright); color: #090406; }
+.faq-answer { padding: 1rem 1.35rem 1.25rem; margin: 0; font-size: 0.94rem; color: var(--text-secondary); }
+.faq-item::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+.faq-item:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) { .faq-item::details-content { transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete; } }
+
+.closing-banner {
+  padding: clamp(1.85rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 18% 50%, rgba(255, 212, 71, 0.14) 0%, transparent 50%), radial-gradient(circle at 82% 50%, rgba(37, 211, 102, 0.12) 0%, transparent 50%), linear-gradient(135deg, rgba(58, 7, 15, 0.94) 0%, rgba(16, 4, 8, 0.98) 100%);
+  border: 1px solid var(--gold-border-strong);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.closing-banner h2 { margin: 0 0 0.75rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2.05rem); color: var(--gold-bright); }
+.closing-banner p { margin: 0 auto 1.5rem; max-width: 56ch; color: var(--text-secondary); }
+.closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
+
+@media (max-width: 1023px) {
+  .hero-grid, .overview-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hero-identity { flex-direction: column; align-items: flex-start; gap: 0.85rem; }
+  .hero-features, .mini-pillars, .alt-access-row, .steps-grid { grid-template-columns: 1fr; }
+  .hero-metrics { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .metric-item strong { font-size: 1rem; }
+}
+</style>
+
+<main id="main-content">
+
+  <!-- Interactive Sports & Exchange Lobby Strip -->
+  <section class="markets-strip-wrap" aria-label="Available Sports and Casino Lobbies">
+    <div class="container markets-bar">
+      <span class="markets-live-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        Live Markets
+      </span>
+      <div class="markets-scroller" role="group" aria-label="Select a market lobby to login">
+        <button type="button" class="market-chip" data-market="Cricket" aria-pressed="true"><span aria-hidden="true">&#127951;</span> Cricket</button>
+        <button type="button" class="market-chip" data-market="Tennis" aria-pressed="false"><span aria-hidden="true">&#127934;</span> Tennis</button>
+        <button type="button" class="market-chip" data-market="Football" aria-pressed="false"><span aria-hidden="true">&#9917;</span> Football</button>
+        <button type="button" class="market-chip" data-market="Table Tennis" aria-pressed="false"><span aria-hidden="true">&#127955;</span> Table Tennis</button>
+        <button type="button" class="market-chip" data-market="Casino" aria-pressed="false"><span aria-hidden="true">&#127920;</span> Casino</button>
+        <button type="button" class="market-chip" data-market="Volleyball" aria-pressed="false"><span aria-hidden="true">&#127952;</span> Volleyball</button>
+        <button type="button" class="market-chip" data-market="Baseball" aria-pressed="false"><span aria-hidden="true">&#9918;</span> Baseball</button>
+        <button type="button" class="market-chip" data-market="Basketball" aria-pressed="false"><span aria-hidden="true">&#127936;</span> Basketball</button>
+        <button type="button" class="market-chip" data-market="Horse Racing" aria-pressed="false"><span aria-hidden="true">&#127943;</span> Horse Racing</button>
+        <button type="button" class="market-chip" data-market="Politics" aria-pressed="false"><span aria-hidden="true">&#128499;</span> Politics</button>
+        <button type="button" class="market-chip" data-market="Greyhound Racing" aria-pressed="false"><span aria-hidden="true">&#128021;</span> Greyhound Racing</button>
+        <button type="button" class="market-chip" data-market="Binary" aria-pressed="false"><span aria-hidden="true">&#128196;</span> Binary</button>
+        <button type="button" class="market-chip" data-market="Int Casino" aria-pressed="false"><span aria-hidden="true">&#127760;</span> Int Casino</button>
+        <button type="button" class="market-chip" data-market="Sports Book" aria-pressed="false"><span aria-hidden="true">&#128214;</span> Sports Book</button>
+        <button type="button" class="market-chip" data-market="Ice Hockey" aria-pressed="false"><span aria-hidden="true">&#127954;</span> Ice Hockey</button>
+        <button type="button" class="market-chip" data-market="Darts" aria-pressed="false"><span aria-hidden="true">&#127919;</span> Darts</button>
+        <button type="button" class="market-chip" data-market="Futsal" aria-pressed="false"><span aria-hidden="true">&#9917;</span> Futsal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Hero: Brand Crest Showcase + Secure Login Card -->
+  <section class="hero-section" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-showcase">
+        <div>
+          <div class="hero-top-row">
+            <span class="section-kicker" style="margin-bottom: 0;">Official Member Portal</span>
+            <span class="selected-lobby-pill" aria-live="polite">
+              Target Lobby: <strong id="selected-lobby-name">Cricket</strong>
+            </span>
+          </div>
+
+          <div class="hero-identity">
+            <div class="vip-crest" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" fill="rgba(20,5,8,0.16)"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <h1 id="hero-heading" class="hero-title">Reddy Anna Login</h1>
+              <p class="hero-subtitle">Reddy Anna Book — Verified Exchange &amp; Casino</p>
+            </div>
+          </div>
+
+          <p class="hero-tagline">
+            Your trusted platform for secure and exciting online experiences across live cricket, sportsbook markets, and 100+ real-time casino tables.
+          </p>
+
+          <ul class="hero-features">
+            <li class="feature-tile">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <strong>100% Secure &amp; Encrypted</strong>
+                <span>256-bit SSL &amp; protected sessions</span>
+              </div>
+            </li>
+            <li class="feature-tile">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+              <div>
+                <strong>Instant Deposits &amp; Withdrawals</strong>
+                <span>Fast UPI &amp; bank payout support</span>
+              </div>
+            </li>
+            <li class="feature-tile">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+              </span>
+              <div>
+                <strong>Live Match Updates &amp; Tips</strong>
+                <span>Real-time odds across 17+ markets</span>
+              </div>
+            </li>
+            <li class="feature-tile">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              </span>
+              <div>
+                <strong>24/7 Customer Support</strong>
+                <span>Round-the-clock WhatsApp desk</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-metrics" aria-label="Platform Highlights">
+          <div class="metric-item"><strong>&lt; 2 Min</strong><span>Verified ID Setup</span></div>
+          <div class="metric-item"><strong>100+</strong><span>Live Casino Games</span></div>
+          <div class="metric-item"><strong>24/7</strong><span>Instant UPI Desk</span></div>
+        </div>
+      </div>
+
+      <section id="login-card" class="login-card" aria-labelledby="login-heading">
+        <div class="login-card-head">
+          <div>
+            <h2 id="login-heading" class="login-card-title">Welcome Back!</h2>
+            <p class="login-card-sub">Login to continue your winning journey</p>
+          </div>
+          <span class="ssl-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            SSL Secured
+          </span>
+        </div>
+
+        <form id="rab-login-form" class="login-form" action="/wp-login.php" method="post" aria-labelledby="login-heading" novalidate>
+          <div id="login-status-banner" class="form-status-banner" role="alert" hidden></div>
+
+          <div class="field-group">
+            <label class="field-label" for="rab-user">Username / Phone</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input id="rab-user" class="field-input" name="log" type="text" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="Enter username or phone" aria-describedby="rab-user-error" required>
+            </div>
+            <span id="rab-user-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rab-pass">Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input id="rab-pass" class="field-input field-input--password" name="pwd" type="password" autocomplete="current-password" enterkeyhint="done" placeholder="Enter your password" aria-describedby="rab-pass-error" required>
+              <button id="toggle-password" class="pwd-toggle-btn" type="button" aria-label="Show password" aria-pressed="false" aria-describedby="pwd-toggle-warning">
+                <svg class="icon-eye" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icon-eye-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+              <span id="pwd-toggle-warning" class="sr-only">Warning: toggling this will display your password on the screen.</span>
+            </div>
+            <span id="rab-pass-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-meta-row">
+            <label class="remember-label" for="rab-remember">
+              <input id="rab-remember" class="remember-checkbox" type="checkbox" name="rememberme" value="forever">
+              <span>Remember me</span>
+            </label>
+            <a class="forgot-link" href="/wp-login.php?action=lostpassword">Forgot Password?</a>
+          </div>
+
+          <button id="rab-submit" class="btn-primary login-submit" type="submit">
+            <span>Login Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <div class="login-divider">Or Instant Access</div>
+
+        <div class="alt-access-grid">
+          <a class="btn-wa" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.03 2a9.97 9.97 0 0 0-8.6 15.02L2 22l5.12-1.35A9.98 9.98 0 1 0 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.12-1.9-.12-.44-.14-1-.33-1.72-.65-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.63.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+            </svg>
+            Get Official ID on WhatsApp
+          </a>
+          <div class="alt-access-row">
+            <a class="btn-ghost btn-primary--sm" href="/wp-login.php?action=lostpassword">Reset Password</a>
+            <a class="btn-ghost btn-primary--sm" href="tel:+918279606696">Call 24/7 Desk</a>
+          </div>
+        </div>
+
+        <p class="login-signup-note">
+          Don't have an account? <a href="/wp-login.php?action=register">Sign Up Now</a>
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <!-- Editorial Spotlight -->
+  <section class="section-block section-defer" aria-labelledby="overview-heading">
+    <div class="container overview-grid">
+      <article class="glass-card glass-card--accent">
+        <span class="section-kicker">Safe Account Portal</span>
+        <h2 id="overview-heading" class="card-heading">Reddy Anna Login – Access Your Online Betting Account Safely</h2>
+        <p class="card-copy">
+          Reddy Anna Login is an online portal which allows users to access and manage their betting accounts safely anytime and anywhere. Reddy Anna Login enables you to check your balance, place bets, review your betting history, and update your profile within a few clicks.
+        </p>
+        <p class="card-copy">
+          The platform features a fast, responsive, and user-friendly design accessible across both mobile and desktop devices. Multi-layer security ensures your account data and transactions remain protected, delivering smooth real-time updates and responsible online play with <a href="https://reddyannabook.it/">Reddy Anna</a> across your favorite games.
+        </p>
+        <div class="overview-actions">
+          <a class="btn-primary" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">Get Reddy Anna Book ID</a>
+          <a class="btn-ghost" href="#login-card">Go to Login Form</a>
+        </div>
+      </article>
+
+      <article class="glass-card" aria-labelledby="what-is-heading">
+        <span class="section-kicker">Platform Overview</span>
+        <h2 id="what-is-heading" class="card-heading">What is the Reddy Anna Login?</h2>
+        <p class="card-copy">
+          The official online portal is known as Reddy Anna Login, where verified members can access their betting account at Reddy Anna securely. With this unified sign-in system, you can view live wallet balances, place wagers, monitor match updates, and maintain complete control over your account on mobile or desktop anytime, anywhere.
+        </p>
+        <ul class="mini-pillars">
+          <li class="mini-pillar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Live Wallet Balance
+          </li>
+          <li class="mini-pillar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Real-Time Match Odds
+          </li>
+          <li class="mini-pillar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Full Bet History
+          </li>
+          <li class="mini-pillar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Account Controls
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Login Guide -->
+  <section class="section-block section-defer" aria-labelledby="login-guide-heading">
+    <div class="container">
+      <header class="section-head">
+        <span class="section-kicker">Quick Onboarding</span>
+        <h2 id="login-guide-heading" class="section-title">How to Login to Your <span class="accent-gold">Reddy Anna</span> Account – Step-by-Step Guide</h2>
+        <p class="section-lead">It is fast and easy to log into your Reddy Anna Book account. Follow these six simple steps to access your profile and begin playing your favorite sports and casino markets.</p>
+      </header>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-top"><span class="step-badge">Step 1</span><span class="step-num-ghost" aria-hidden="true">01</span></div><h3 class="step-title">Visit the Official Website or App</h3><p class="step-body">Open your browser and visit the official Reddy Anna Book site or launch the Reddy Anna mobile app on your device.</p></article>
+        <article class="step-card"><div class="step-top"><span class="step-badge">Step 2</span><span class="step-num-ghost" aria-hidden="true">02</span></div><h3 class="step-title">Click on the Login Option</h3><p class="step-body">Locate the Login button in the top navigation bar or scroll directly to the sign-in form above to continue.</p></article>
+        <article class="step-card"><div class="step-top"><span class="step-badge">Step 3</span><span class="step-num-ghost" aria-hidden="true">03</span></div><h3 class="step-title">Enter Your Login Details</h3><p class="step-body">Enter your registered username (or phone) and the password or temporary password issued when you registered via WhatsApp.</p></article>
+        <article class="step-card"><div class="step-top"><span class="step-badge">Step 4</span><span class="step-num-ghost" aria-hidden="true">04</span></div><h3 class="step-title">Set a Strong Personal Password</h3><p class="step-body">First-time users signing in with a temporary WhatsApp password should replace it with a strong, unique password—avoid easily guessed details like birthdays or phone numbers.</p></article>
+        <article class="step-card"><div class="step-top"><span class="step-badge">Step 5</span><span class="step-num-ghost" aria-hidden="true">05</span></div><h3 class="step-title">Access Your Account</h3><p class="step-body">Once your credentials are verified and your new password is saved, your personal Reddy Anna dashboard opens immediately.</p></article>
+        <article class="step-card"><div class="step-top"><span class="step-badge">Step 6</span><span class="step-num-ghost" aria-hidden="true">06</span></div><h3 class="step-title">Start Betting and Enjoy</h3><p class="step-body">You are ready to explore live matches, sportsbook odds, and casino tables with a smooth, encrypted betting experience.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Password Reset & Recovery Guide -->
+  <section class="section-block section-defer" aria-labelledby="reset-guide-heading">
+    <div class="container">
+      <header class="section-head">
+        <span class="section-kicker" style="color: var(--emerald-soft); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.1);">Account Recovery</span>
+        <h2 id="reset-guide-heading" class="section-title">How to Reset or Recover Your <span class="accent-gold">Reddy Anna Book</span> Login Password</h2>
+        <p class="section-lead">Misplaced your Reddy Anna Book password? You can reset your credentials and regain secure access to your account in minutes by following these steps:</p>
+      </header>
+      <div class="steps-grid">
+        <article class="step-card step-card--recovery"><div class="step-top"><span class="step-badge">Step 1</span><span class="step-num-ghost" aria-hidden="true">01</span></div><h3 class="step-title">Visit the Official Website or App</h3><p class="step-body">Open the verified Reddy Anna Book login portal in your mobile or desktop browser, or launch the mobile app.</p></article>
+        <article class="step-card step-card--recovery"><div class="step-top"><span class="step-badge">Step 2</span><span class="step-num-ghost" aria-hidden="true">02</span></div><h3 class="step-title">Click “Forgot Password”</h3><p class="step-body">Inside the Welcome Back login card above, select the “Forgot Password?” link beneath the password field.</p></article>
+        <article class="step-card step-card--recovery"><div class="step-top"><span class="step-badge">Step 3</span><span class="step-num-ghost" aria-hidden="true">03</span></div><h3 class="step-title">Enter Your Registered Details</h3><p class="step-body">Provide your registered Reddy Anna username, email address, or linked phone number so we can locate your profile.</p></article>
+        <article class="step-card step-card--recovery"><div class="step-top"><span class="step-badge">Step 4</span><span class="step-num-ghost" aria-hidden="true">04</span></div><h3 class="step-title">Receive the Verification Code</h3><p class="step-body">A secure verification code or reset link will be sent via your registered WhatsApp or email. Enter the code when prompted.</p></article>
+        <article class="step-card step-card--recovery"><div class="step-top"><span class="step-badge">Step 5</span><span class="step-num-ghost" aria-hidden="true">05</span></div><h3 class="step-title">Set a New Password</h3><p class="step-body">Create a strong, distinctive new password combining letters, numbers, and symbols—avoid reusing older passwords.</p></article>
+        <article class="step-card step-card--recovery"><div class="step-top"><span class="step-badge">Step 6</span><span class="step-num-ghost" aria-hidden="true">06</span></div><h3 class="step-title">Login to Your Account</h3><p class="step-body">Return to the Reddy Anna Login form, sign in with your updated password, and resume your matches safely.</p></article>
+      </div>
+      <div class="recovery-cta-bar">
+        <p><strong>Locked out or didn’t receive your reset code?</strong> Our 24/7 recovery desk can verify your ID manually over WhatsApp.</p>
+        <div class="recovery-cta-actions">
+          <a class="btn-ghost btn-primary--sm" href="/wp-login.php?action=lostpassword">Open Password Reset</a>
+          <a class="btn-wa btn-wa--sm" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">WhatsApp Reset Help</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exclusive Rewards Table -->
+  <section class="section-block section-defer" aria-labelledby="rewards-heading">
+    <div class="container">
+      <header class="section-head">
+        <span class="section-kicker">Member Benefits</span>
+        <h2 id="rewards-heading" class="section-title">Exclusive <span class="accent-gold">Reddy Anna Login</span> Rewards – Enjoy Premium Bonuses &amp; Offers</h2>
+        <p class="section-lead">Active members unlock welcome, daily login, referral, and deposit rewards straight inside their account wallet.</p>
+      </header>
+      <div tabindex="0" role="region" aria-labelledby="rewards-heading" class="rewards-table-wrap">
+        <table class="rewards-table">
+          <thead>
+            <tr>
+              <th scope="col">Bonus Type</th>
+              <th scope="col">Description</th>
+              <th scope="col">Eligibility</th>
+              <th scope="col">Reward Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Welcome Bonus</th><td>Get a special reward when you create and log in to your Reddy Anna Book account for the first time.</td><td><span class="eligibility-tag">New users</span></td><td><span class="reward-highlight">Up to 100% bonus on first deposit</span></td></tr>
+            <tr><th scope="row">Daily Login Bonus</th><td>Earn rewards every day you log in and stay active on the platform.</td><td><span class="eligibility-tag">All users</span></td><td><span class="reward-highlight">Daily cashback or free credits</span></td></tr>
+            <tr><th scope="row">Referral Bonus</th><td>Invite friends to join Reddy Anna Book and earn rewards when they register and deposit.</td><td><span class="eligibility-tag">Existing users</span></td><td><span class="reward-highlight">Earn up to &#8377;500 per referral</span></td></tr>
+            <tr><th scope="row">Deposit Bonus</th><td>Enjoy extra credits when you add funds to your betting wallet.</td><td><span class="eligibility-tag">All registered users</span></td><td><span class="reward-highlight">10–50% bonus on deposits</span></td></tr>
+            <tr><th scope="row">Loyalty Rewards</th><td>Get exclusive benefits as a regular and loyal player on Reddy Anna Book.</td><td><span class="eligibility-tag">Long-term users</span></td><td><span class="reward-highlight">Special gifts, free bets, or cashback</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native <details> FAQ Section -->
+  <section class="section-block section-defer" aria-labelledby="faq-heading">
+    <div class="container">
+      <header class="section-head">
+        <span class="section-kicker">Help Center</span>
+        <h2 id="faq-heading" class="section-title">Frequently Asked <span class="accent-gold">Login Questions</span></h2>
+        <p class="section-lead">Quick answers covering first-time WhatsApp IDs, password recovery, and mobile access.</p>
+      </header>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>How do I get a username and temporary password for Reddy Anna Login?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <p class="faq-answer">Click <strong>Get Official ID on WhatsApp</strong> anywhere on this page to reach our 24/7 support desk. Once verified, you receive your personal Reddy Anna ID and initial temporary password in under 2 minutes.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Why should I change my temporary password after my first login?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <p class="faq-answer">Your initial password issued via chat is meant only for first entry. Updating to a private, unique password right away protects your wallet balance, deposit methods, and active bets.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>What if I don’t receive the Forgot Password verification code?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <p class="faq-answer">Check your email spam folder and confirm you entered the exact username or phone number linked to your account. If the code still hasn’t arrived after two minutes, message Official WhatsApp Support or call (+91) 8279606696 for immediate verification.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can I log into the same Reddy Anna Book account on both phone and desktop?</span><span class="faq-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <p class="faq-answer">Yes. Your Reddy Anna ID works across mobile browsers, the mobile app, and desktop computers using the exact same credentials and synced wallet balance.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Conversion Banner -->
+  <section class="section-block section-defer" aria-label="Get Started">
+    <div class="container">
+      <div class="closing-banner">
+        <h2>Ready to Play? Access Your Account or Get a Verified ID Now</h2>
+        <p>Sign in with your verified credentials above or connect with our 24/7 WhatsApp desk to activate a new Reddy Anna Book ID in 2 minutes.</p>
+        <div class="closing-actions">
+          <a class="btn-primary" href="#login-card">Login to Portal</a>
+          <a class="btn-wa" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">Get ID on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const lobbyTarget = document.querySelector("#selected-lobby-name");
+  const marketChips = document.querySelectorAll(".market-chip");
+  marketChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      marketChips.forEach((btn) => btn.setAttribute("aria-pressed", "false"));
+      chip.setAttribute("aria-pressed", "true");
+      if (lobbyTarget) lobbyTarget.textContent = chip.dataset.market || "Cricket";
+    });
+  });
+
+  const passInput = document.querySelector("#rab-pass");
+  const toggleBtn = document.querySelector("#toggle-password");
+  if (passInput && toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const reveal = passInput.type === "password";
+      passInput.type = reveal ? "text" : "password";
+      toggleBtn.setAttribute("aria-pressed", String(reveal));
+      toggleBtn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+    });
+  }
+
+  const loginForm = document.querySelector("#rab-login-form");
+  const userInput = document.querySelector("#rab-user");
+  const statusBanner = document.querySelector("#login-status-banner");
+  const submitBtn = document.querySelector("#rab-submit");
+
+  const setFieldError = (input, message) => {
+    const errorEl = document.getElementById(input.getAttribute("aria-describedby"));
+    const hasError = Boolean(message);
+    input.setAttribute("aria-invalid", String(hasError));
+    if (errorEl) {
+      errorEl.textContent = message || "";
+      errorEl.classList.toggle("is-visible", hasError);
+    }
+  };
+
+  const validateField = (input) => {
+    if (!input.value.trim()) {
+      setFieldError(input, input.id === "rab-user" ? "Please enter your registered username or phone number." : "Please enter your password.");
+      return false;
+    }
+    setFieldError(input, "");
+    return true;
+  };
+
+  [userInput, passInput].forEach((input) => {
+    if (!input) return;
+    let touched = false;
+    input.addEventListener("blur", () => {
+      touched = true;
+      if (input.value.trim().length > 0 || input.getAttribute("aria-invalid") === "true") validateField(input);
+    });
+    input.addEventListener("input", () => {
+      if ((touched || input.getAttribute("aria-invalid") === "true") && input.value.trim().length > 0) {
+        setFieldError(input, "");
+        if (statusBanner) statusBanner.hidden = true;
+      }
+    });
+  });
+
+  if (loginForm && userInput && passInput) {
+    loginForm.addEventListener("submit", (event) => {
+      const userOk = validateField(userInput);
+      const passOk = validateField(passInput);
+      if (!userOk || !passOk) {
+        event.preventDefault();
+        if (statusBanner) {
+          statusBanner.textContent = "Please complete both required login fields before continuing.";
+          statusBanner.hidden = false;
+        }
+        (userOk ? passInput : userInput).focus();
+        return;
+      }
+      if (statusBanner) statusBanner.hidden = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.querySelector("span").textContent = "Signing In...";
+      }
+    });
+  }
+});
+</script>
