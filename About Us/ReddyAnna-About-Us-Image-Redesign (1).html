@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Reddy Anna Book — Official Exchange &amp; Book ID Network</title>
+  <meta name="description" content="Learn about Reddy Anna Book's 16+ year journey since 2010, our verified 12-digit ID model, security standards, and 24/7 human WhatsApp support across India.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://reddyannabook.it/about.html">
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About Us | Reddy Anna Book">
+  <meta property="og:description" content="Discover how Reddy Anna Book has delivered fast cricket exchange markets, live casino tables, and 24/7 support since 2010.">
+  <meta property="og:url" content="https://reddyannabook.it/about.html">
+  <meta property="og:site_name" content="Reddy Anna Book">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Us | Reddy Anna Book">
+  <meta name="twitter:description" content="16+ years of trusted exchange operations, instant UPI workflows, and 24/7 human verification.">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Scoped About Us Architecture Styles (harmonized with Header & Footer CSS tokens) -->
+  <style>
+    /* ======================================================================
+       Reading Progress Indicator & Global Polish
+       ====================================================================== */
+    .abt-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 1100;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--wa-green));
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.08s linear;
+    }
+
+    .abt-main {
+      position: relative;
+      padding-bottom: 4.5rem;
+    }
+
+    .abt-section {
+      position: relative;
+      padding-block: clamp(2.75rem, 5.2vw, 4.5rem);
+    }
+
+    .abt-section--tinted {
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(117, 10, 17, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(28, 4, 8, 0.55) 0%, rgba(12, 3, 6, 0.35) 100%);
+      border-block: 1px solid rgba(255, 212, 71, 0.11);
+    }
+
+    .abt-section-head {
+      max-width: 760px;
+      margin-bottom: clamp(1.75rem, 3.2vw, 2.75rem);
+    }
+
+    .abt-section-head--center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .abt-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.92rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 212, 71, 0.08);
+      border: 1px solid var(--gold-border-strong);
+      color: var(--gold-bright);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .abt-eyebrow--live {
+      background: rgba(37, 211, 102, 0.11);
+      border-color: rgba(37, 211, 102, 0.44);
+      color: #4ade80;
+    }
+
+    .abt-h2 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.1vw, 2.48rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .abt-h2 span {
+      background: linear-gradient(110deg, #fff5c8 0%, var(--gold-bright) 55%, var(--gold-mid) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .abt-lead {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: clamp(0.98rem, 1.25vw, 1.07rem);
+      line-height: 1.72;
+    }
+
+    .abt-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa-green);
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.75);
+      animation: abtDotPulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes abtDotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* ======================================================================
+       Scroll Reveal Choreography (Static look, crisp cinematic entrance)
+       ====================================================================== */
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Spotlight surface variable tracking */
+    .abt-spotlight {
+      position: relative;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .abt-spotlight::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(255, 212, 71, 0.12),
+        transparent 65%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    .abt-spotlight:hover::before {
+      opacity: 1;
+    }
+
+    /* ======================================================================
+       1. HERO STAGE (Architectural Asymmetric Split + Interactive Pass)
+       ====================================================================== */
+    .abt-hero {
+      padding-top: clamp(1.5rem, 3vw, 2.5rem);
+      padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    .abt-hero-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: clamp(1.75rem, 3.6vw, 3.25rem);
+      align-items: center;
+      padding: clamp(1.5rem, 3.8vw, 3.1rem);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(640px 360px at 6% 0%, rgba(155, 16, 28, 0.42) 0%, transparent 65%),
+        radial-gradient(480px 320px at 96% 100%, rgba(255, 212, 71, 0.1) 0%, transparent 65%),
+        linear-gradient(155deg, rgba(24, 6, 11, 0.96) 0%, rgba(10, 3, 5, 0.98) 100%);
+      border: 1px solid var(--gold-border-strong);
+      box-shadow: 0 30px 72px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 212, 71, 0.18);
+      overflow: hidden;
+    }
+
+    /* Subtle architectural SVG stadium grid overlay inside hero */
+    .abt-hero-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+
+    .abt-hero-svg ellipse,
+    .abt-hero-svg circle {
+      transform-origin: center;
+    }
+
+    .abt-orbit-slow {
+      animation: abtOrbitRotate 60s linear infinite;
+    }
+
+    @keyframes abtOrbitRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .abt-hero-copy,
+    .abt-hero-stage {
+      position: relative;
+      z-index: 1;
+    }
+
+    .abt-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .abt-crumb a {
+      color: var(--gold-bright);
+    }
+
+    .abt-h1 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.3vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .abt-h1-sub {
+      display: block;
+      margin-top: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 1.5vw, 1.24rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: none;
+      background: linear-gradient(95deg, #fff5c8 0%, var(--gold-bright) 52%, #4ade80 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .abt-hero-desc {
+      margin: 0 0 1.7rem;
+      font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+      color: var(--text-secondary);
+      max-width: 56ch;
+      line-height: 1.72;
+    }
+
+    .abt-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* Unified Hero & Banner Buttons with restrained specular sheen */
+    .abt-btn-wa {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 50px;
+      padding: 0.82rem 1.55rem;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #2be474 0%, #19b656 100%);
+      color: #031f0e;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: var(--shadow-wa);
+      cursor: pointer;
+    }
+
+    .abt-btn-wa::after,
+    .abt-btn-gold::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .abt-btn-wa:hover::after,
+    .abt-btn-gold:hover::after {
+      left: 140%;
+    }
+
+    .abt-btn-wa:hover {
+      color: #031f0e;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(37, 211, 102, 0.44);
+    }
+
+    .abt-btn-gold {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 50px;
+      padding: 0.82rem 1.5rem;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #ffe270 0%, var(--gold-mid) 100%);
+      color: #090406;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255, 245, 200, 0.45);
+      box-shadow: var(--shadow-gold);
+      cursor: pointer;
+    }
+
+    .abt-btn-gold:hover {
+      color: #090406;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(245, 183, 0, 0.34);
+    }
+
+    .abt-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 50px;
+      padding: 0.82rem 1.45rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 212, 71, 0.07);
+      border: 1.5px solid var(--gold-border-strong);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+    }
+
+    .abt-btn-outline:hover {
+      background: rgba(255, 212, 71, 0.16);
+      border-color: var(--gold-bright);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Luxury Metallic 12-Digit Exchange Credential Card (Hero Right) */
+    .abt-pass-card {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      background:
+        radial-gradient(320px 180px at 100% 0%, rgba(255, 212, 71, 0.16), transparent 70%),
+        radial-gradient(280px 180px at 0% 100%, rgba(37, 211, 102, 0.11), transparent 70%),
+        linear-gradient(145deg, rgba(32, 9, 14, 0.96) 0%, rgba(12, 4, 7, 0.99) 100%);
+      border: 1px solid rgba(255, 212, 71, 0.44);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    /* Cinematic stadium artwork layered behind the verified credential */
+    .abt-pass-card {
+      isolation: isolate;
+      background:
+        radial-gradient(320px 180px at 100% 0%, rgba(255, 212, 71, 0.16), transparent 70%),
+        radial-gradient(280px 180px at 0% 100%, rgba(37, 211, 102, 0.11), transparent 70%),
+        linear-gradient(145deg, rgba(32, 9, 14, 0.94) 0%, rgba(12, 4, 7, 0.97) 100%);
+    }
+
+    .abt-pass-card .abt-stadium-art {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      right: -13%;
+      width: 132%;
+      height: 145%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.17;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      user-select: none;
+      transform: translate3d(0, -50%, 0) scale(1.02);
+      filter: saturate(0.82) contrast(1.12) brightness(0.88);
+      -webkit-mask-image: radial-gradient(ellipse 72% 66% at 68% 50%, #000 24%, rgba(0,0,0,.78) 52%, transparent 100%);
+      mask-image: radial-gradient(ellipse 72% 66% at 68% 50%, #000 24%, rgba(0,0,0,.78) 52%, transparent 100%);
+      animation: abtStadiumDrift 18s ease-in-out infinite alternate;
+    }
+
+    .abt-pass-card > :not(.abt-stadium-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes abtStadiumDrift {
+      from { transform: translate3d(-1.2%, -50%, 0) scale(1.02); }
+      to   { transform: translate3d(1.2%, -50%, 0) scale(1.07); }
+    }
+
+    @media (max-width: 600px) {
+      .abt-pass-card .abt-stadium-art {
+        width: 150%;
+        height: 130%;
+        right: -24%;
+        opacity: 0.15;
+        -webkit-mask-image: radial-gradient(ellipse 75% 65% at 72% 50%, #000 18%, rgba(0,0,0,.72) 48%, transparent 100%);
+        mask-image: radial-gradient(ellipse 75% 65% at 72% 50%, #000 18%, rgba(0,0,0,.72) 48%, transparent 100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .abt-pass-card .abt-stadium-art {
+        animation: none !important;
+      }
+    }
+
+    /* Subtle animated verification scan beam on hover */
+    .abt-pass-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), #4ade80, transparent);
+      opacity: 0;
+      transform: translateY(0);
+      pointer-events: none;
+    }
+
+    .abt-pass-card:hover::after {
+      opacity: 0.75;
+      animation: abtScanLine 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes abtScanLine {
+      0% { transform: translateY(0); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(290px); opacity: 0; }
+    }
+
+    .abt-pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 212, 71, 0.16);
+      margin-bottom: 1.15rem;
+    }
+
+    .abt-pass-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .abt-pass-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255, 212, 71, 0.2), rgba(245, 183, 0, 0.06));
+      border: 1px solid var(--gold-border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--gold-bright);
+    }
+
+    .abt-pass-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      display: block;
+    }
+
+    .abt-pass-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .abt-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 211, 102, 0.13);
+      border: 1px solid rgba(37, 211, 102, 0.42);
+      color: #4ade80;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .abt-pass-digits {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(6, 2, 3, 0.72);
+      border: 1px solid rgba(255, 212, 71, 0.2);
+      margin-bottom: 1.1rem;
+    }
+
+    .abt-pass-digits code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    .abt-pass-digits span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(255, 212, 71, 0.1);
+      border: 1px solid rgba(255, 212, 71, 0.22);
+    }
+
+    .abt-pass-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .abt-pass-stat {
+      padding: 0.75rem 0.65rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .abt-pass-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+
+    .abt-pass-stat span {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Live Marquee Ticker Strip */
+    .abt-ticker {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+      padding: 0.58rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 5, 9, 0.88);
+      border: 1px solid var(--gold-border);
+      overflow: hidden;
+    }
+
+    .abt-ticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.42);
+      color: #4ade80;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .abt-ticker-viewport {
+      overflow: hidden;
+      flex: 1;
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+
+    .abt-ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      width: max-content;
+      animation: abtMarquee 28s linear infinite;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .abt-ticker-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .abt-ticker-track span::after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-mid);
+      opacity: 0.7;
+    }
+
+    .abt-ticker:hover .abt-ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes abtMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ======================================================================
+       2. SECTION 1: WHO WE ARE + PLATFORM CREDENTIALS + 6 FACTS
+       ====================================================================== */
+    .abt-split-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: clamp(1.5rem, 3.2vw, 2.5rem);
+      align-items: stretch;
+    }
+
+    .abt-prose-card {
+      position: relative;
+      padding: clamp(1.5rem, 3vw, 2.35rem);
+      border-radius: var(--radius-md);
+      background: var(--surface-card);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .abt-prose-body p {
+      margin: 0 0 1.05rem;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.74;
+    }
+
+    .abt-prose-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .abt-prose-body strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Platform Credentials Dossier */
+    .abt-dossier-card {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(380px 240px at 100% 0%, rgba(255, 212, 71, 0.1), transparent 65%),
+        linear-gradient(160deg, rgba(30, 8, 13, 0.94) 0%, rgba(13, 4, 7, 0.97) 100%);
+      border: 1px solid var(--gold-border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .abt-dossier-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid rgba(255, 212, 71, 0.18);
+    }
+
+    .abt-dossier-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-bright);
+    }
+
+    .abt-credential-rows {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .abt-credential-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 212, 71, 0.14);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .abt-credential-row:hover {
+      border-color: var(--gold-border-strong);
+      background: rgba(255, 212, 71, 0.06);
+      transform: translateX(3px);
+    }
+
+    .abt-credential-row span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .abt-credential-row strong {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .abt-dossier-note {
+      margin: 0;
+      padding-top: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* 6-Tile Telemetry Quick Facts */
+    .abt-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .abt-fact-tile {
+      position: relative;
+      padding: 1.05rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: rgba(18, 5, 9, 0.88);
+      border: 1px solid var(--gold-border);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .abt-fact-tile:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .abt-fact-tile span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .abt-fact-tile strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+    }
+
+    /* ======================================================================
+       3. SECTION 2: CORE PILLARS (2x2 Architectural Bento Matrix)
+       ====================================================================== */
+    .abt-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .abt-pillar-card {
+      position: relative;
+      padding: clamp(1.5rem, 2.8vw, 2.15rem);
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, rgba(26, 7, 12, 0.92) 0%, rgba(12, 3, 6, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .abt-pillar-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.25;
+      transition: opacity 0.3s ease;
+    }
+
+    .abt-pillar-card:hover {
+      border-color: var(--gold-border-strong);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
+    }
+
+    .abt-pillar-card:hover::after {
+      opacity: 1;
+    }
+
+    .abt-pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+    }
+
+    .abt-pillar-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 212, 71, 0.1);
+      border: 1px solid var(--gold-border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--gold-bright);
+    }
+
+    .abt-pillar-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: rgba(255, 212, 71, 0.22);
+      line-height: 1;
+      transition: color 0.25s ease;
+    }
+
+    .abt-pillar-card:hover .abt-pillar-num {
+      color: rgba(255, 212, 71, 0.55);
+    }
+
+    .abt-pillar-card h3 {
+      margin: 0 0 0.6rem;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .abt-pillar-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ======================================================================
+       4. SECTION 3: INTERACTIVE CHRONOLOGY RAIL + MILESTONES + SAFETY
+       ====================================================================== */
+    .abt-rail-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+      padding-inline: 1rem;
+    }
+
+    .abt-rail-track {
+      position: absolute;
+      top: 19px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: rgba(255, 212, 71, 0.16);
+      z-index: 0;
+    }
+
+    .abt-rail-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-bright), #4ade80);
+      box-shadow: 0 0 12px rgba(255, 212, 71, 0.45);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .abt-rail-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+    }
+
+    .abt-rail-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #140509;
+      border: 2px solid rgba(255, 212, 71, 0.32);
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      transition: all 0.25s ease;
+    }
+
+    .abt-rail-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+    }
+
+    .abt-rail-node.is-active .abt-rail-dot,
+    .abt-rail-node:hover .abt-rail-dot {
+      background: linear-gradient(135deg, #ffe270 0%, var(--gold-mid) 100%);
+      border-color: var(--gold-bright);
+      color: #090406;
+      box-shadow: 0 0 20px rgba(255, 212, 71, 0.38);
+      transform: scale(1.06);
+    }
+
+    .abt-rail-node.is-active .abt-rail-label,
+    .abt-rail-node:hover .abt-rail-label {
+      color: var(--gold-bright);
+    }
+
+    .abt-milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .abt-milestone-card {
+      position: relative;
+      padding: 1.45rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-card);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .abt-milestone-card.is-highlighted,
+    .abt-milestone-card:hover {
+      border-color: var(--gold-bright);
+      background: linear-gradient(170deg, rgba(38, 10, 16, 0.94) 0%, rgba(16, 4, 7, 0.97) 100%);
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.58), 0 0 28px rgba(255, 212, 71, 0.09);
+    }
+
+    .abt-milestone-year {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.26rem 0.72rem;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.38);
+      color: #4ade80;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.85rem;
+    }
+
+    .abt-milestone-card h3 {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.3;
+    }
+
+    .abt-milestone-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.66;
+    }
+
+    /* Security Callout Vault Banner */
+    .abt-safety-callout {
+      margin-top: 2rem;
+      padding: clamp(1.35rem, 2.6vw, 1.85rem);
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(360px 200px at 0% 50%, rgba(255, 212, 71, 0.1), transparent 70%),
+        rgba(20, 6, 9, 0.92);
+      border: 1px solid var(--gold-border-strong);
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .abt-safety-shield {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 212, 71, 0.12);
+      border: 1px solid var(--gold-border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--gold-bright);
+    }
+
+    .abt-safety-callout h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--gold-bright);
+    }
+
+    .abt-safety-callout p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .abt-safety-callout strong {
+      color: #fff;
+    }
+
+    /* ======================================================================
+       5. SECTION 4: FINAL CTA VAULT BANNER
+       ====================================================================== */
+    .abt-cta-vault {
+      position: relative;
+      padding: clamp(2rem, 4.5vw, 3.35rem);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(560px 300px at 50% 0%, rgba(255, 212, 71, 0.14), transparent 70%),
+        radial-gradient(480px 280px at 100% 100%, rgba(37, 211, 102, 0.11), transparent 65%),
+        linear-gradient(155deg, rgba(36, 7, 13, 0.96) 0%, rgba(12, 3, 6, 0.98) 100%);
+      border: 1px solid var(--gold-border-strong);
+      box-shadow: 0 28px 66px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 212, 71, 0.22);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .abt-cta-vault .abt-lead {
+      max-width: 640px;
+      margin-inline: auto;
+      margin-bottom: 1.65rem;
+    }
+
+    .abt-cta-vault .abt-cta-row {
+      justify-content: center;
+    }
+
+    /* ======================================================================
+       6. PURE CSS :TARGET MODALS (Preserved for #get-id-modal & #login-modal)
+       ====================================================================== */
+    .abt-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .abt-modal:target {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .abt-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 1, 2, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .abt-modal-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 490px);
+      padding: clamp(1.5rem, 3vw, 2.2rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, #24070d 0%, #0d0306 100%);
+      border: 1px solid var(--gold-border-strong);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .abt-modal:target .abt-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .abt-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 212, 71, 0.08);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .abt-modal-close:hover {
+      background: var(--gold-bright);
+      color: #090406;
+    }
+
+    .abt-modal-card h3 {
+      margin: 0 2rem 0.65rem 0;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      color: var(--gold-bright);
+    }
+
+    .abt-modal-card p {
+      margin: 0 0 1.4rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .abt-modal-actions {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    /* ======================================================================
+       Responsive Breakpoints
+       ====================================================================== */
+    @media (max-width: 1024px) {
+      .abt-hero-shell,
+      .abt-split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .abt-facts-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .abt-rail-wrap {
+        display: none;
+      }
+
+      .abt-milestone-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .abt-pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .abt-facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .abt-milestone-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .abt-pass-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .abt-safety-callout {
+        flex-direction: column;
+      }
+
+      .abt-cta-row > a {
+        width: 100%;
+      }
+    }
+
+
+
+    /* ======================================================================
+       WHO WE ARE — FEATURE IMAGE + CREDENTIALS COLUMN
+       Large editorial image sits directly beside the narrative on desktop.
+       ====================================================================== */
+    .abt-split-grid {
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      align-items: stretch;
+      gap: clamp(1.25rem, 2.6vw, 2.15rem);
+    }
+
+    .abt-story-visual-column {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: minmax(250px, 1.12fr) auto;
+      gap: 1rem;
+    }
+
+    .abt-story-image-frame {
+      position: relative;
+      isolation: isolate;
+      min-height: 340px;
+      margin: 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 212, 71, 0.42);
+      background: #16070b;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .abt-story-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: contain;
+      object-position: center;
+      opacity: 1;
+      filter: saturate(1.04) contrast(1.02);
+      transform: none;
+      transition: filter .45s ease;
+    }
+
+    .abt-story-image-frame:hover .abt-story-image {
+      filter: saturate(1.08) contrast(1.04);
+    }
+
+    .abt-story-image-shade {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 55%, rgba(8, 2, 4, .34) 100%);
+    }
+
+    .abt-story-image-caption {
+      position: absolute;
+      z-index: 2;
+      left: clamp(1.15rem, 2.5vw, 1.8rem);
+      right: 1.2rem;
+      bottom: clamp(1.15rem, 2.5vw, 1.7rem);
+      display: grid;
+      gap: .35rem;
+      pointer-events: none;
+    }
+
+    .abt-image-kicker {
+      color: #ffe18a;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+    }
+
+    .abt-story-image-caption strong {
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: .015em;
+      text-wrap: balance;
+    }
+
+    .abt-image-caption-line {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin-top: .3rem;
+      color: rgba(255,255,255,.78);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .abt-image-caption-line i {
+      display: inline-block;
+      width: 23px;
+      height: 1px;
+      background: var(--gold-bright);
+    }
+
+    .abt-image-corner {
+      position: absolute;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      border-color: rgba(255, 224, 138, .88);
+    }
+
+    .abt-image-corner--tl {
+      top: 12px;
+      left: 12px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .abt-image-corner--br {
+      right: 12px;
+      bottom: 12px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+    }
+
+    .abt-story-visual-column .abt-dossier-card {
+      min-width: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .abt-split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .abt-story-visual-column {
+        grid-template-rows: minmax(300px, 420px) auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .abt-story-visual-column {
+        grid-template-rows: minmax(230px, 68vw) auto;
+        gap: .85rem;
+      }
+      .abt-story-image-frame {
+        min-height: 230px;
+        border-radius: 13px;
+      }
+      .abt-story-image-caption strong {
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .abt-orbit-slow,
+      .abt-ticker-track,
+      .abt-pass-card::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="top-sentinel" aria-hidden="true"></div>
+  <div class="abt-progress" id="abt-progress" aria-hidden="true"></div>
+
+<!-- ============ HEADER (HTML + CSS + JS in one file) ============ -->
+<style>
+:root {
+  /* Core Surfaces */
+  --bg-obsidian: #070204;
+  --bg-crimson-deep: #150408;
+  --bg-crimson-mid: #490509;
+  --bg-crimson-glow: #750a11;
+  --surface-glass: rgba(18, 6, 10, 0.78);
+  --surface-card: rgba(24, 7, 11, 0.88);
+  --surface-elevated: rgba(36, 10, 16, 0.92);
+
+  /* Brand Accents */
+  --gold-bright: #ffd447;
+  --gold-mid: #f5b700;
+  --gold-deep: #b87c00;
+  --gold-border: rgba(255, 212, 71, 0.22);
+  --gold-border-strong: rgba(255, 212, 71, 0.55);
+
+  /* Conversion & Status */
+  --wa-green: #25d366;
+  --wa-green-dark: #042411;
+  --wa-green-glow: rgba(37, 211, 102, 0.28);
+  --emerald-soft: #34d399;
+  --crimson-alert: #ff2952;
+
+  /* Typography */
+  --text-primary: #faf7f8;
+  --text-secondary: #dfd4d7;
+  --text-muted: #b8a5ab;
+
+  /* Fonts */
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii & Layout */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+  --container-max: 1220px;
+  --header-height: 76px;
+
+  /* Elevation */
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-gold: 0 10px 30px rgba(245, 183, 0, 0.22);
+  --shadow-wa: 0 10px 32px rgba(37, 211, 102, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-primary);
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -5%, rgba(145, 12, 22, 0.72) 0%, transparent 70%),
+    radial-gradient(circle at 88% 18%, rgba(255, 212, 71, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 12% 58%, rgba(117, 10, 17, 0.36) 0%, transparent 55%),
+    linear-gradient(180deg, #2d0306 0%, #110306 32%, #090204 75%, #040102 100%);
+  background-attachment: scroll;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle architectural stadium grid texture (0 extra requests) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(255, 212, 71, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 212, 71, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 18%, #000 10%, transparent 80%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a:hover {
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--gold-bright);
+  color: #090406;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Primary & Ghost utility buttons (used in Mobile Drawer CTAs & accents) */
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ffe270 0%, var(--gold-mid) 100%);
+  color: #090406;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-primary:hover {
+  color: #090406;
+  background: linear-gradient(135deg, #fff3b0 0%, var(--gold-bright) 100%);
+  transform: translateY(-1px);
+}
+
+.btn-primary--sm {
+  min-height: 40px;
+  padding: 0.55rem 1rem;
+  font-size: 0.84rem;
+}
+
+.btn-ghost {
+  background: rgba(255, 212, 71, 0.07);
+  border-color: var(--gold-border-strong);
+  color: var(--gold-bright);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 212, 71, 0.16);
+  color: #fff;
+}
+
+/* Standalone WhatsApp outline button (Header & Mobile Drawer) */
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: rgba(37, 211, 102, 0.14);
+  border: 1.5px solid var(--wa-green);
+  color: #4ade80;
+  white-space: nowrap;
+}
+
+.btn-wa:hover {
+  background: var(--wa-green);
+  border-color: var(--wa-green);
+  color: var(--wa-green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
+}
+
+.btn-wa--sm {
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   Sticky Header & Navigation + Opaque Slide-Over Mobile Drawer
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(9, 2, 4, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 212, 71, 0.18);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(7, 2, 3, 0.96);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.68);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 85px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.primary-nav {
+  display: none;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.78rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-link svg {
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-dropdown:focus-within > .nav-link {
+  color: var(--gold-bright);
+  background: rgba(255, 212, 71, 0.08);
+}
+
+.nav-link.is-active {
+  color: var(--gold-bright);
+  background: rgba(255, 212, 71, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 212, 71, 0.25);
+}
+
+/* Desktop Dropdown */
+.nav-dropdown {
+  position: relative;
+}
+
+/* Hover bridge between nav trigger and panel */
+.nav-dropdown::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0.65rem;
+}
+
+.nav-dropdown:hover > .nav-link svg,
+.nav-dropdown:focus-within > .nav-link svg {
+  transform: rotate(180deg);
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  min-width: 230px;
+  padding: 0.5rem;
+  list-style: none;
+  margin: 0;
+  background: rgba(16, 4, 7, 0.98);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.nav-dropdown:hover .dropdown-panel,
+.nav-dropdown:focus-within .dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 0.58rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 8px;
+}
+
+.dropdown-link:hover,
+.dropdown-link[aria-current="page"] {
+  background: rgba(255, 212, 71, 0.14);
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+/* Header Action Pair + WhatsApp */
+.header-actions {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.cta-pair {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 212, 71, 0.08);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.cta-pair__link {
+  padding: 0.44rem 0.82rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 7px;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+.cta-pair__link--solid {
+  background: linear-gradient(135deg, #ffe270 0%, var(--gold-mid) 100%);
+  color: #090406;
+}
+
+.cta-pair__link:hover {
+  background: #fff3b0;
+  color: #090406;
+}
+
+/* Mobile Toggle Button */
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-border-strong);
+  background: rgba(255, 212, 71, 0.08);
+  color: var(--gold-bright);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  background: rgba(255, 212, 71, 0.18);
+}
+
+/* Opaque High-Contrast Slide-Over Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.mobile-drawer__panel {
+  position: relative;
+  z-index: 1;
+  width: min(86vw, 360px);
+  height: 100%;
+  padding: 1.25rem 1.35rem 2rem;
+  background: linear-gradient(180deg, #1b0406 0%, #090203 100%);
+  border-left: 1px solid var(--gold-border-strong);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobile-drawer.is-open .mobile-drawer__panel {
+  transform: translateX(0);
+}
+
+.mobile-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.mobile-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-border);
+  background: rgba(255, 212, 71, 0.06);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobile-close-btn:hover {
+  background: rgba(255, 212, 71, 0.16);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.72rem 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-radius: 8px;
+}
+
+.mobile-nav-link:hover {
+  background: rgba(255, 212, 71, 0.1);
+  color: var(--gold-bright);
+}
+
+.mobile-subnav summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 0.85rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  background: rgba(255, 212, 71, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mobile-subnav summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-subnav summary svg {
+  transition: transform 0.2s ease;
+}
+
+.mobile-subnav[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.mobile-subnav__items {
+  display: flex;
+  flex-direction: column;
+  padding-left: 0.9rem;
+  margin-top: 0.3rem;
+  border-left: 2px solid var(--gold-border);
+  gap: 0.15rem;
+}
+
+.mobile-subnav__items a {
+  padding: 0.52rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-radius: 6px;
+}
+
+.mobile-subnav__items a:hover,
+.mobile-subnav__items a[aria-current="page"] {
+  color: var(--gold-bright);
+  background: rgba(255, 212, 71, 0.1);
+  font-weight: 700;
+}
+
+.mobile-drawer__ctas {
+  margin-top: auto;
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gold-border);
+}
+
+.mobile-drawer__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 1024px) {
+  .primary-nav { display: block; }
+  .header-actions { display: flex; }
+  .mobile-menu-btn,
+  .mobile-drawer { display: none; }
+}
+@media (min-width: 1160px) {
+  .nav-link { padding: 0.55rem 0.92rem; font-size: 0.94rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Single Semantic Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="https://reddyannabook.it/" aria-label="Reddy Book Home">
+        <img
+          class="brand-logo"
+          src="https://reddyannabook.it/wp-content/uploads/2026/05/Screenshot_2026-05-28_235116-removebg-preview.png"
+          alt="Reddy Book Logo"
+          width="85"
+          height="48"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="https://reddyannabook.it/">Home</a></li>
+          <li><a class="nav-link" href="https://reddyannabook.it/about-us/">About Us</a></li>
+          <li class="nav-dropdown">
+            <a class="nav-link is-active" href="https://reddyannabook.it/reddy-book/" aria-haspopup="true">
+              Reddy book
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </a>
+            <ul class="dropdown-panel" aria-label="Reddy Book Pages">
+              <li><a class="dropdown-link" href="https://reddyannabook.it/reddy-anna-id/">Reddy Anna ID</a></li>
+              <li><a class="dropdown-link" href="https://reddyannabook.it/reddy-anna-original/">Reddy Anna Original</a></li>
+              <li><a class="dropdown-link" href="https://reddyannabook.it/reddy-anna-whatsapp/">Reddy Anna WhatsApp</a></li>
+              <li><a class="dropdown-link" href="https://reddyannabook.it/reddy-book-id/" aria-current="page">Reddy Book ID</a></li>
+              <li><a class="dropdown-link" href="https://reddyannabook.it/reddy-book-original/">Reddy Book Original</a></li>
+              <li><a class="dropdown-link" href="https://reddyannabook.it/reddy-book-whatsapp/">Reddy Book WhatsApp</a></li>
+              <li><a class="dropdown-link" href="https://reddyannabook.it/reddybookid/">Reddybookid</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="https://reddyannabook.it/blogs/">Blogs</a></li>
+          <li><a class="nav-link" href="https://reddyannabook.it/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="cta-pair">
+          <a class="cta-pair__link cta-pair__link--solid" href="https://reddyannabook.it/reddy-book/">GET ID</a>
+          <a class="cta-pair__link" href="https://reddyannabook.it/reddy-anna-login/">LOGIN</a>
+        </div>
+        <a class="btn-wa btn-wa--sm" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.03 2a9.97 9.97 0 0 0-8.6 15.02L2 22l5.12-1.35A9.98 9.98 0 1 0 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.12-1.9-.12-.44-.14-1-.33-1.72-.65-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.63.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <button
+        id="mobile-menu-open"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Opaque High-Contrast Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div id="mobile-drawer-backdrop" class="mobile-drawer__backdrop"></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__head">
+        <img
+          class="brand-logo"
+          src="https://reddyannabook.it/wp-content/uploads/2026/05/Screenshot_2026-05-28_235116-removebg-preview.png"
+          alt="Reddy Book Logo"
+          width="85"
+          height="48"
+        >
+        <button id="mobile-menu-close" class="mobile-close-btn" type="button" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobile Menu">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="https://reddyannabook.it/">Home</a></li>
+          <li><a class="mobile-nav-link" href="https://reddyannabook.it/about-us/">About Us</a></li>
+          <li>
+            <details class="mobile-subnav" open>
+              <summary>
+                <span>Reddy book</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </summary>
+              <div class="mobile-subnav__items">
+                <a href="https://reddyannabook.it/reddy-anna-id/">Reddy Anna ID</a>
+                <a href="https://reddyannabook.it/reddy-anna-original/">Reddy Anna Original</a>
+                <a href="https://reddyannabook.it/reddy-anna-whatsapp/">Reddy Anna WhatsApp</a>
+                <a href="https://reddyannabook.it/reddy-book-id/" aria-current="page">Reddy Book ID</a>
+                <a href="https://reddyannabook.it/reddy-book-original/">Reddy Book Original</a>
+                <a href="https://reddyannabook.it/reddy-book-whatsapp/">Reddy Book WhatsApp</a>
+                <a href="https://reddyannabook.it/reddybookid/">Reddybookid</a>
+              </div>
+            </details>
+          </li>
+          <li><a class="mobile-nav-link" href="https://reddyannabook.it/blogs/">Blogs</a></li>
+          <li><a class="mobile-nav-link" href="https://reddyannabook.it/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer__ctas">
+        <div class="mobile-drawer__pair">
+          <a class="btn-primary btn-primary--sm" href="https://reddyannabook.it/reddy-book/">GET ID</a>
+          <a class="btn-ghost btn-primary--sm" href="https://reddyannabook.it/reddy-anna-login/">LOGIN</a>
+        </div>
+        <a class="btn-wa" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">
+          WhatsApp Official Support
+        </a>
+      </div>
+    </div>
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* Lightweight deferred drawer & scroll elevation controller (~1 KB) */
+(() => {
+  const header = document.querySelector(".site-header");
+  const sentinel = document.querySelector("#top-sentinel");
+  const backToTop = document.querySelector(".back-to-top");
+
+  if (sentinel && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const scrolled = !entry.isIntersecting;
+        header?.classList.toggle("is-scrolled", scrolled);
+        backToTop?.classList.toggle("is-visible", scrolled);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+  }
+
+  const openBtn = document.querySelector("#mobile-menu-open");
+  const closeBtn = document.querySelector("#mobile-menu-close");
+  const drawer = document.querySelector("#mobile-drawer");
+  const backdrop = document.querySelector("#mobile-drawer-backdrop");
+
+  if (!openBtn || !drawer) return;
+
+  const setDrawerState = (open, restoreFocus = true) => {
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    openBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      closeBtn?.focus();
+    } else if (restoreFocus) {
+      openBtn.focus();
+    }
+  };
+
+  openBtn.addEventListener("click", () => setDrawerState(true));
+  closeBtn?.addEventListener("click", () => setDrawerState(false));
+  backdrop?.addEventListener("click", () => setDrawerState(false));
+
+  drawer.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setDrawerState(false, false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+      setDrawerState(false);
+    }
+  });
+
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+    if (event.matches && drawer.classList.contains("is-open")) {
+      setDrawerState(false, false);
+    }
+  });
+})();
+});
+</script>
+
+  <!-- ====================================================================
+       MAIN CONTENT (100% Preserved Copy, Ultra-Advanced Static Architecture)
+       ==================================================================== -->
+  <main id="main-content" class="abt-main">
+
+    <!-- 1. HERO STAGE -->
+    <section class="abt-hero" aria-label="About Reddy Anna Book">
+      <div class="container">
+        <div class="abt-hero-shell abt-spotlight">
+          <!-- Architectural Stadium Crest SVG -->
+          <svg class="abt-hero-svg" viewBox="0 0 1100 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <ellipse class="abt-orbit-slow" cx="760" cy="260" rx="340" ry="155" stroke="#ffd447" stroke-width="1" stroke-dasharray="6 10"/>
+            <ellipse cx="760" cy="260" rx="235" ry="102" stroke="#25d366" stroke-width="1" stroke-dasharray="4 8"/>
+            <circle cx="760" cy="260" r="56" stroke="#ffd447" stroke-width="1.2"/>
+            <line x1="0" y1="260" x2="1100" y2="260" stroke="rgba(255,212,71,0.12)" stroke-width="1"/>
+          </svg>
+
+          <div class="abt-hero-copy" data-reveal>
+            <nav class="abt-crumb" aria-label="Breadcrumb">
+              <a href="https://reddyannabook.it/">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>About Us</span>
+            </nav>
+
+            <div class="abt-eyebrow abt-eyebrow--live">
+              <span class="abt-pulse-dot" aria-hidden="true"></span>
+              About Us · Established 2010
+            </div>
+
+            <h1 class="abt-h1">
+              Our Story &amp; Vision
+              <span class="abt-h1-sub">16+ Years of Verified Book IDs &amp; Live Exchange Speed</span>
+            </h1>
+
+            <p class="abt-hero-desc">
+              Reddy Anna Book was built around a simple standard: give Indian sports fans fast exchange markets, clear rules, instant UPI workflows, and real 24/7 human support without slow queues.
+            </p>
+
+            <div class="abt-cta-row">
+              <a class="abt-btn-wa" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.03 2a9.97 9.97 0 0 0-8.6 15.02L2 22l5.12-1.35A9.98 9.98 0 1 0 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.12-1.9-.12-.44-.14-1-.33-1.72-.65-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.63.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+                </svg>
+                Get Verified ID on WhatsApp
+              </a>
+              <a class="abt-btn-outline" href="index.html">
+                Back to Live Lobby
+              </a>
+            </div>
+          </div>
+
+          <!-- Architectural Digital Credential Pass -->
+          <aside class="abt-hero-stage" aria-label="Reddy Anna Book Credential Preview" data-reveal style="--reveal-delay: 120ms;">
+            <div class="abt-pass-card abt-spotlight">
+              <img
+                class="abt-stadium-art"
+                src="images/Futuristic%20Cricket%20Stadium%20Under%20Floodlights.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="abt-pass-top">
+                <div class="abt-pass-brand">
+                  <div class="abt-pass-crest" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2l8 4v6c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V6l8-4z"/>
+                      <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="abt-pass-title">REDDY ANNA BOOK</span>
+                    <span class="abt-pass-sub">Official Exchange Network · Est. 2010</span>
+                  </div>
+                </div>
+                <span class="abt-verified-pill">
+                  <span class="abt-pulse-dot" aria-hidden="true"></span>
+                  Verified
+                </span>
+              </div>
+
+              <div class="abt-pass-digits">
+                <code>RAB • 2010 • 0016 • XXXX</code>
+                <span>12-Digit ID</span>
+              </div>
+
+              <div class="abt-pass-stats">
+                <div class="abt-pass-stat">
+                  <strong>19L+</strong>
+                  <span>Active Players</span>
+                </div>
+                <div class="abt-pass-stat">
+                  <strong>50L+</strong>
+                  <span>Books Issued</span>
+                </div>
+                <div class="abt-pass-stat">
+                  <strong>&lt; 60s</strong>
+                  <span>Setup Speed</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Live Ticker Strip -->
+        <div class="abt-ticker" aria-label="Platform Highlights">
+          <span class="abt-ticker-badge"><span class="abt-pulse-dot" aria-hidden="true"></span> SINCE 2010</span>
+          <div class="abt-ticker-viewport">
+            <div class="abt-ticker-track">
+              <span>19L+ Active Members Across India</span>
+              <span>50L+ Book IDs Generated Under 60 Sec</span>
+              <span>UPI • PhonePe • Google Pay • IMPS / NEFT</span>
+              <span>24/7 Human Desk • Avg Response Under 2 Min</span>
+              <span>19L+ Active Members Across India</span>
+              <span>50L+ Book IDs Generated Under 60 Sec</span>
+              <span>UPI • PhonePe • Google Pay • IMPS / NEFT</span>
+              <span>24/7 Human Desk • Avg Response Under 2 Min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 1: Who We Are & Platform Credentials
+         ==================================================================== -->
+    <section class="abt-section" id="our-story">
+      <div class="container">
+        <div class="abt-split-grid">
+          <article class="abt-prose-card abt-spotlight" data-reveal>
+            <div class="abt-prose-body">
+              <div class="abt-eyebrow">Identity &amp; Heritage</div>
+              <h2 class="abt-h2"><span>Who We Are</span></h2>
+              <p>
+                Since launching in <strong>2010</strong>, <strong>Reddy Anna Book</strong> has grown into one of India’s most recognized online cricket exchange and Book ID networks. Operating through <strong>reddyannabook.it</strong>, our team connects players with high-speed cricket markets, global sports odds, and live casino tables under one verified 12-digit ID.
+              </p>
+              <p>
+                We focus on practical reliability: fast account setup in under 60 seconds, straightforward deposit and withdrawal channels tailored for Indian users, and direct human assistance around the clock whenever questions come up.
+              </p>
+            </div>
+            <div class="abt-cta-row">
+              <a class="abt-btn-gold" href="#get-id-modal">Request Free Demo ID</a>
+              <a class="abt-btn-outline" href="index.html#how-to-create">6-Step Setup Guide</a>
+            </div>
+          </article>
+
+          <div class="abt-story-visual-column" data-reveal style="--reveal-delay: 100ms;">
+            <figure class="abt-story-image-frame">
+              <img
+                class="abt-story-image"
+                src="../images/Untitled%20Design%20(3).png"
+                alt="Reddy Anna Book platform visual"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="abt-story-image-shade" aria-hidden="true"></span>
+              <figcaption class="abt-story-image-caption">
+                <span class="abt-image-kicker">REDDY ANNA BOOK</span>
+                <strong>Built around the game.</strong>
+                <span class="abt-image-caption-line"><i></i> PLATFORM OVERVIEW</span>
+              </figcaption>
+              <span class="abt-image-corner abt-image-corner--tl" aria-hidden="true"></span>
+              <span class="abt-image-corner abt-image-corner--br" aria-hidden="true"></span>
+            </figure>
+
+            <aside class="abt-dossier-card abt-spotlight">
+            <div class="abt-dossier-head">
+              <strong class="abt-dossier-title">PLATFORM CREDENTIALS</strong>
+              <span class="abt-verified-pill">● VERIFIED SINCE 2010</span>
+            </div>
+
+            <div class="abt-credential-rows">
+              <div class="abt-credential-row">
+                <span>Active Community</span>
+                <strong>19L+ Players</strong>
+              </div>
+              <div class="abt-credential-row">
+                <span>IDs Issued</span>
+                <strong>50L+ Books</strong>
+              </div>
+              <div class="abt-credential-row">
+                <span>Onboarding Time</span>
+                <strong>Under 60 Seconds</strong>
+              </div>
+              <div class="abt-credential-row">
+                <span>Support Desk</span>
+                <strong>24/7 Human WhatsApp</strong>
+              </div>
+            </div>
+
+            <p class="abt-dossier-note">
+              One verified credential provides access to live cricket sessions, sports exchange markets, and live dealer studios.
+            </p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="abt-facts-grid" data-reveal style="--reveal-delay: 160ms;">
+          <div class="abt-fact-tile abt-spotlight"><span>Founded</span><strong>2010</strong></div>
+          <div class="abt-fact-tile abt-spotlight"><span>Experience</span><strong>16+ Years</strong></div>
+          <div class="abt-fact-tile abt-spotlight"><span>ID Speed</span><strong>Under 60 Sec</strong></div>
+          <div class="abt-fact-tile abt-spotlight"><span>Payments</span><strong>UPI, Wallet &amp; Bank</strong></div>
+          <div class="abt-fact-tile abt-spotlight"><span>Support</span><strong>24/7 WhatsApp</strong></div>
+          <div class="abt-fact-tile abt-spotlight"><span>Entry Limit</span><strong>From ₹100</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 2: Core Pillars
+         ==================================================================== -->
+    <section class="abt-section abt-section--tinted" id="pillars">
+      <div class="container">
+        <div class="abt-section-head abt-section-head--center" data-reveal>
+          <div class="abt-eyebrow">Operating Principles</div>
+          <h2 class="abt-h2"><span>What Drives Reddy Anna Book</span></h2>
+          <p class="abt-lead">
+            Four operating principles shape every ID generated, every live market feed, and every support reply.
+          </p>
+        </div>
+
+        <div class="abt-pillars-grid">
+          <article class="abt-pillar-card abt-spotlight" data-reveal>
+            <div class="abt-pillar-top">
+              <div class="abt-pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <span class="abt-pillar-num" aria-hidden="true">01</span>
+            </div>
+            <h3>Speed Without Friction</h3>
+            <p>From generating a 12-digit ID in under 60 seconds to updating live cricket exchange odds in real time, every step is built to keep pace with live match action.</p>
+          </article>
+
+          <article class="abt-pillar-card abt-spotlight" data-reveal style="--reveal-delay: 80ms;">
+            <div class="abt-pillar-top">
+              <div class="abt-pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              </div>
+              <span class="abt-pillar-num" aria-hidden="true">02</span>
+            </div>
+            <h3>India-Ready Payment Flow</h3>
+            <p>We support everyday Indian payment methods—UPI apps, wallets, net banking, and IMPS/NEFT—with instant deposit reflection and fast bank withdrawal processing.</p>
+          </article>
+
+          <article class="abt-pillar-card abt-spotlight" data-reveal style="--reveal-delay: 140ms;">
+            <div class="abt-pillar-top">
+              <div class="abt-pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <span class="abt-pillar-num" aria-hidden="true">03</span>
+            </div>
+            <h3>Real People, 24/7</h3>
+            <p>Players can reach a real human specialist on WhatsApp or Telegram at any hour for ID activation, demo access, UTR verification, or login help.</p>
+          </article>
+
+          <article class="abt-pillar-card abt-spotlight" data-reveal style="--reveal-delay: 200ms;">
+            <div class="abt-pillar-top">
+              <div class="abt-pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="abt-pillar-num" aria-hidden="true">04</span>
+            </div>
+            <h3>Clear Rules &amp; Fair Play</h3>
+            <p>Live markets pause briefly on major on-field events to protect fair pricing, while one-user-one-ID rules and responsible play guidance keep accounts secure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 3: Interactive Journey Timeline + Safety Callout
+         ==================================================================== -->
+    <section class="abt-section" id="milestones">
+      <div class="container">
+        <div class="abt-section-head abt-section-head--center" data-reveal>
+          <div class="abt-eyebrow">16+ Year Evolution</div>
+          <h2 class="abt-h2"><span>Our Journey Since 2010</span></h2>
+          <p class="abt-lead">
+            Over more than a decade and a half, our network has scaled alongside India’s appetite for live cricket and mobile-first entertainment.
+          </p>
+        </div>
+
+        <!-- Interactive Desktop Chronology Rail -->
+        <div class="abt-rail-wrap" aria-hidden="true" data-reveal>
+          <div class="abt-rail-track">
+            <div class="abt-rail-fill" id="abt-rail-fill"></div>
+          </div>
+          <button type="button" class="abt-rail-node is-active" data-milestone-index="0">
+            <span class="abt-rail-dot">01</span>
+            <span class="abt-rail-label">2010</span>
+          </button>
+          <button type="button" class="abt-rail-node" data-milestone-index="1">
+            <span class="abt-rail-dot">02</span>
+            <span class="abt-rail-label">2016–2020</span>
+          </button>
+          <button type="button" class="abt-rail-node" data-milestone-index="2">
+            <span class="abt-rail-dot">03</span>
+            <span class="abt-rail-label">2021–2024</span>
+          </button>
+          <button type="button" class="abt-rail-node" data-milestone-index="3">
+            <span class="abt-rail-dot">04</span>
+            <span class="abt-rail-label">2026 &amp; Beyond</span>
+          </button>
+        </div>
+
+        <div class="abt-milestone-grid" data-reveal style="--reveal-delay: 80ms;">
+          <article class="abt-milestone-card abt-spotlight is-highlighted" data-milestone-card="0">
+            <span class="abt-milestone-year">2010</span>
+            <h3>Foundation</h3>
+            <p>Started as an India-focused book ID and sports exchange network built on direct operator coordination and timely settlements.</p>
+          </article>
+
+          <article class="abt-milestone-card abt-spotlight" data-milestone-card="1">
+            <span class="abt-milestone-year">2016–2020</span>
+            <h3>Instant Mobile &amp; UPI Shift</h3>
+            <p>Adapted to smartphone-first users and modern UPI payment rails so members could fund wallets and track matches on the go.</p>
+          </article>
+
+          <article class="abt-milestone-card abt-spotlight" data-milestone-card="2">
+            <span class="abt-milestone-year">2021–2024</span>
+            <h3>Multi-Sport &amp; Live Casino</h3>
+            <p>Expanded beyond cricket into football, tennis, kabaddi, racing, and live dealer card lobbies under a single unified ID.</p>
+          </article>
+
+          <article class="abt-milestone-card abt-spotlight" data-milestone-card="3">
+            <span class="abt-milestone-year">2026 &amp; Beyond</span>
+            <h3>High-Speed Static Portal</h3>
+            <p>Delivering zero-bloat web performance, clear guides, and 24/7 WhatsApp verification for 19L+ active players nationwide.</p>
+          </article>
+        </div>
+
+        <aside class="abt-safety-callout abt-spotlight" data-reveal style="--reveal-delay: 140ms;">
+          <div class="abt-safety-shield" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Official Domain &amp; Safety Reminder</h3>
+            <p>
+              Always verify that you are on <strong>reddyannabook.it</strong> or speaking with our official WhatsApp desk before sharing payment details or requesting credentials, and participate only if 18+ and permitted in your state.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 4: Final CTA Banner
+         ==================================================================== -->
+    <section class="abt-section abt-section--tinted">
+      <div class="container">
+        <div class="abt-cta-vault abt-spotlight" data-reveal>
+          <div class="abt-eyebrow abt-eyebrow--live">
+            <span class="abt-pulse-dot" aria-hidden="true"></span>
+            24/7 Activation Desk Open
+          </div>
+          <h2 class="abt-h2"><span>Ready to Get Started?</span></h2>
+          <p class="abt-lead">
+            Create your verified 12-digit Reddy Anna Book ID in under 60 seconds or ask for a free demo ID to explore the exchange and live casino lobbies first.
+          </p>
+          <div class="abt-cta-row">
+            <a class="abt-btn-wa" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">
+              Get Reddy Anna Book ID
+            </a>
+            <a class="abt-btn-outline" href="#get-id-modal">
+              Claim Free Demo ID
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pure CSS :target Modals -->
+  <div class="abt-modal" id="get-id-modal" role="dialog" aria-modal="true" aria-labelledby="get-id-title">
+    <a class="abt-modal-backdrop" href="#top" aria-label="Close modal"></a>
+    <div class="abt-modal-card">
+      <a class="abt-modal-close" href="#top" aria-label="Close modal">✕</a>
+      <h3 id="get-id-title">Get Your 12-Digit Reddy Anna ID</h3>
+      <p>Connect directly with our verified 24/7 WhatsApp desk to receive your official ID or a FREE Demo ID in under 60 seconds.</p>
+      <div class="abt-modal-actions">
+        <a class="abt-btn-wa" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">Open Official WhatsApp Desk ↗</a>
+        <a class="abt-btn-outline" href="tel:+918279606696">Call (+91) 8279606696</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="abt-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <a class="abt-modal-backdrop" href="#top" aria-label="Close modal"></a>
+    <div class="abt-modal-card">
+      <a class="abt-modal-close" href="#top" aria-label="Close modal">✕</a>
+      <h3 id="login-title">Member Login &amp; Password Desk</h3>
+      <p>Already hold a verified 12-digit Reddy Anna Book ID or need a password reset? Reach our 24/7 support desk for instant portal access.</p>
+      <div class="abt-modal-actions">
+        <a class="abt-btn-gold" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">Verify &amp; Login via WhatsApp ↗</a>
+        <a class="abt-btn-outline" href="index.html#how-to-create">View 6-Step Setup Guide</a>
+      </div>
+    </div>
+  </div>
+
+<!-- ============ FOOTER (HTML + CSS + JS in one file) ============ -->
+<style>
+:root {
+  /* Core Surfaces */
+  --bg-obsidian: #070204;
+  --bg-crimson-deep: #150408;
+  --bg-crimson-mid: #490509;
+  --bg-crimson-glow: #750a11;
+  --surface-glass: rgba(18, 6, 10, 0.78);
+  --surface-card: rgba(24, 7, 11, 0.88);
+  --surface-elevated: rgba(36, 10, 16, 0.92);
+
+  /* Brand Accents */
+  --gold-bright: #ffd447;
+  --gold-mid: #f5b700;
+  --gold-deep: #b87c00;
+  --gold-border: rgba(255, 212, 71, 0.22);
+  --gold-border-strong: rgba(255, 212, 71, 0.55);
+
+  /* Conversion & Status */
+  --wa-green: #25d366;
+  --wa-green-dark: #042411;
+  --wa-green-glow: rgba(37, 211, 102, 0.28);
+  --emerald-soft: #34d399;
+  --crimson-alert: #ff2952;
+
+  /* Typography */
+  --text-primary: #faf7f8;
+  --text-secondary: #dfd4d7;
+  --text-muted: #b8a5ab;
+
+  /* Fonts */
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii & Layout */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+  --container-max: 1220px;
+  --header-height: 76px;
+
+  /* Elevation */
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-gold: 0 10px 30px rgba(245, 183, 0, 0.22);
+  --shadow-wa: 0 10px 32px rgba(37, 211, 102, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a:hover {
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2rem, var(--container-max));
+  margin-inline: auto;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* ==========================================================================
+   Semantic Footer (Clean Contrast, Locally Consistent Assets, Fixed Routing)
+   ========================================================================== */
+
+.site-footer {
+  background: linear-gradient(180deg, #320408 0%, #100305 42%, #050102 100%);
+  border-top: 1px solid var(--gold-border-strong);
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: 8.75rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 0.85fr 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 212, 71, 0.16);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.footer-about {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  max-width: 36ch;
+}
+
+.footer-col {
+  min-width: 0;
+}
+
+.footer-col-title {
+  margin: 0 0 0.95rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  display: inline-block;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: var(--gold-bright);
+  transform: translateX(3px);
+}
+
+.footer-links a[aria-current="page"] {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.social-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--gold-border);
+  color: var(--text-primary);
+}
+
+.social-btn:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: #090406;
+  transform: translateY(-2px);
+}
+
+/* 7 Trust Badges Strip */
+.trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid rgba(255, 212, 71, 0.12);
+}
+
+.trust-badges img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.trust-badges img:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.footer-bottom {
+  padding-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom a {
+  color: var(--gold-bright);
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
+
+/* ==========================================================================
+   Floating Action Dock & Back-to-Top (Zero Overlap)
+   ========================================================================== */
+
+.floating-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.dock-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dock-btn:hover {
+  transform: scale(1.08);
+}
+
+.dock-phone {
+  background: linear-gradient(135deg, #ff2b56 0%, #c80e35 100%);
+}
+
+.dock-phone:hover {
+  color: #fff;
+}
+
+.dock-wa {
+  background: var(--wa-green);
+  color: var(--wa-green-dark);
+  animation: pulseRing 2.2s infinite;
+}
+
+.dock-wa:hover {
+  color: var(--wa-green-dark);
+}
+
+.back-to-top {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 950;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 5, 8, 0.9);
+  border: 1px solid var(--gold-border-strong);
+  color: var(--gold-bright);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--gold-bright);
+  color: #090406;
+}
+
+/* Hide floating actions when mobile navigation drawer is open */
+body:has(#mobile-drawer.is-open) .floating-dock,
+body:has(#mobile-drawer.is-open) .back-to-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { justify-content: center; text-align: center; }
+  .floating-dock { right: 0.85rem; bottom: 0.85rem; }
+  .back-to-top { left: 0.85rem; bottom: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+  <!-- Semantic Footer (Clean Contrast, Locally Consistent Assets, Fixed Routing) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="https://reddyannabook.it/" rel="home" aria-label="Reddy Book Home">
+            <img
+              class="brand-logo"
+              src="https://reddyannabook.it/wp-content/uploads/2026/05/Screenshot_2026-05-28_235116-removebg-preview.png"
+              alt="Reddy Book Logo"
+              width="85"
+              height="48"
+              loading="lazy"
+              decoding="async"
+            >
+          </a>
+          <p class="footer-tagline">India’s Sports &amp; IPL Hub</p>
+          <p class="footer-about">
+            Get your verified Reddy Anna ID in 2 minutes. Bet on IPL, World Cup, football, tennis &amp; 100+ live casino games. Fast UPI withdrawals, 24/7 WhatsApp support.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Important Links</p>
+          <ul class="footer-links">
+            <li><a href="https://reddyannabook.it/">Reddy Anna</a></li>
+            <li><a href="https://reddyannabook.it/reddy-book-id/">Reddy Book ID</a></li>
+            <li><a href="https://reddyannabook.it/reddy-book-original/">Reddy Anna Original</a></li>
+            <li><a href="https://reddyannabook.it/reddy-anna-id/">Reddy Anna ID</a></li>
+            <li><a href="https://reddyannabook.it/reddy-anna-whatsapp/">Reddy Anna WhatsApp</a></li>
+            <li><a href="https://reddyannabook.it/reddy-anna-original/">Reddy Anna Official</a></li>
+            <li><a href="https://reddyannabook.it/reddy-book-whatsapp/">Reddy Book WhatsApp</a></li>
+            <li><a href="https://reddyannabook.it/reddy-book/">Reddy Book</a></li>
+            <li><a href="https://reddyannabook.it/casino-id/">Casino ID</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Support</p>
+          <ul class="footer-links">
+            <li><a href="https://reddyannabook.it/about-us/">About Us</a></li>
+            <li><a href="https://reddyannabook.it/contact-us/">Contact Us</a></li>
+            <li><a href="https://reddyannabook.it/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://reddyannabook.it/terms-and-conditions/">Terms and Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Contacts</p>
+          <ul class="footer-links">
+            <li><a href="tel:+918279606696">(+91) 8279606696</a></li>
+            <li><a href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer">Official WhatsApp Support</a></li>
+          </ul>
+          <div class="social-links" aria-label="Social Media">
+            <a class="social-btn" href="https://www.facebook.com/profile.php?id=61591483140830&amp;sk=about_details" target="_blank" rel="noopener noreferrer" aria-label="Follow Reddy Anna on Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.72 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5z"/>
+              </svg>
+            </a>
+            <a class="social-btn" href="https://www.instagram.com/rija48332/" target="_blank" rel="noopener noreferrer" aria-label="Follow Reddy Anna on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-badges" aria-label="Security and Responsible Gaming Certifications">
+        <img src="https://reddyannabook.it/wp-content/uploads/2026/05/18plus-ReddyAnna.webp" alt="18+ Responsible Gaming" width="44" height="34" loading="lazy" decoding="async">
+        <img src="https://reddyannabook.it/wp-content/uploads/2026/05/digicert-logo-ReddyAnna.webp" alt="DigiCert Secured" width="84" height="34" loading="lazy" decoding="async">
+        <img src="https://reddyannabook.it/wp-content/uploads/2026/05/egf-logo-ReddyAnna.webp" alt="EGF Certified Platform" width="84" height="34" loading="lazy" decoding="async">
+        <img src="https://reddyannabook.it/wp-content/uploads/2026/05/gamecare-1-ReddyAnna.webp" alt="GamCare Player Support" width="84" height="34" loading="lazy" decoding="async">
+        <img src="https://reddyannabook.it/wp-content/uploads/2026/05/gc-logo-ReddyAnna.webp" alt="Gaming Curacao Licensed" width="60" height="34" loading="lazy" decoding="async">
+        <img src="https://reddyannabook.it/wp-content/uploads/2026/05/gt-ReddyAnna.webp" alt="Gambling Therapy Support" width="84" height="34" loading="lazy" decoding="async">
+        <img src="https://reddyannabook.it/wp-content/uploads/2026/05/ssl-ReddyAnna.webp" alt="256-Bit SSL Encrypted" width="84" height="34" loading="lazy" decoding="async">
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 <a href="https://reddyannabook.it/reddy-book-id/">Reddy Book ID</a> — All Rights Reserved.</span>
+        <span>18+ Only &bull; Play Responsibly</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Dock (Real phone number, accessible labels, clean bottom clearance) -->
+  <div class="floating-dock" aria-label="Quick Contact Actions">
+    <a class="dock-btn dock-phone" href="tel:+918279606696" aria-label="Call Reddy Anna Support at +91 8279606696">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+      </svg>
+    </a>
+    <a class="dock-btn dock-wa" href="https://wlinks.io/reddyne" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.03 2a9.97 9.97 0 0 0-8.6 15.02L2 22l5.12-1.35A9.98 9.98 0 1 0 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.12-1.9-.12-.44-.14-1-.33-1.72-.65-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.63.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Back to Top Button (Moved out of Hero Cards into bottom-left corner) -->
+  <a class="back-to-top" href="#top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </a>
+
+  <!-- Lightweight Interactive Controller (Reveal, Spotlight, Chronology Rail, Reading Progress) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Scroll reading progress hairline
+      const progressBar = document.getElementById('abt-progress');
+      const updateProgress = () => {
+        if (!progressBar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // 2. Choreographed scroll reveals
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+            el.classList.add('is-revealed');
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-revealed'));
+      }
+
+      // 3. Subtle pointer-tracking spotlight on cards
+      if (!reducedMotion) {
+        document.querySelectorAll('.abt-spotlight').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      // 4. Interactive chronology rail & milestone sync
+      const railNodes = document.querySelectorAll('.abt-rail-node');
+      const railFill = document.getElementById('abt-rail-fill');
+      const milestoneCards = document.querySelectorAll('[data-milestone-card]');
+      const fillStops = ['0%', '33.33%', '66.66%', '100%'];
+
+      const activateMilestone = (idx) => {
+        railNodes.forEach((n, i) => n.classList.toggle('is-active', i <= idx));
+        milestoneCards.forEach((c, i) => c.classList.toggle('is-highlighted', i === idx));
+        if (railFill) railFill.style.width = fillStops[idx] || '0%';
+      };
+
+      railNodes.forEach((node) => {
+        const idx = Number(node.getAttribute('data-milestone-index'));
+        node.addEventListener('click', () => activateMilestone(idx));
+        node.addEventListener('mouseenter', () => activateMilestone(idx));
+      });
+
+      milestoneCards.forEach((card) => {
+        const idx = Number(card.getAttribute('data-milestone-card'));
+        card.addEventListener('mouseenter', () => activateMilestone(idx));
+      });
+
+      // 5. Escape closes :target modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (location.hash === '#get-id-modal' || location.hash === '#login-modal')) {
+          location.hash = '#top';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
